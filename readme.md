@@ -4,7 +4,7 @@
 - Donate link: https://notiz.blog/donate/
 - Tags: socialspec, well-known, about, contact, opml
 - Requires at least: 6.7
-- Tested up to: 7.1
+- Tested up to: 7.2
 - Stable tag: 1.0.0
 - Requires PHP: 8.1
 - License: GPL-2.0-or-later
@@ -80,50 +80,44 @@ Only partly. SocialSpec expects the files at the root of your domain, like `http
 
 All three files and the core feeds (RSS, RSS2, RDF, Atom) are sent with `Access-Control-Allow-Origin: *`, so apps can load them from the browser.
 
-### Add the feeds you follow
+#### Add the feeds you follow
 
-```php
-add_filter( 'socialspec_following', function ( array $outlines ): array {
-	$outlines[] = array(
-		'type'    => 'rss',
-		'text'    => 'Kottke',
-		'htmlUrl' => 'https://kottke.org/',
-		'xmlUrl'  => 'https://feeds.kottke.org/main',
-	);
+	add_filter( 'socialspec_following', function ( array $outlines ): array {
+		$outlines[] = array(
+			'type'    => 'rss',
+			'text'    => 'Kottke',
+			'htmlUrl' => 'https://kottke.org/',
+			'xmlUrl'  => 'https://feeds.kottke.org/main',
+		);
 
-	return $outlines;
-} );
-```
+		return $outlines;
+	} );
 
 Each feed is an array of OPML outline attributes and needs an `xmlUrl`. Your plugin then shows up in **Settings → SocialSpec**.
 
-### Publish an email address
+#### Publish an email address
 
-```php
-add_filter( 'socialspec_vcard_properties', function ( array $properties, ?WP_User $user ): array {
-	$properties[] = array( 'EMAIL;TYPE=INTERNET,PREF', 'hi@example.com' );
+	add_filter( 'socialspec_vcard_properties', function ( array $properties, ?WP_User $user ): array {
+		$properties[] = array( 'EMAIL;TYPE=INTERNET,PREF', 'hi@example.com' );
 
-	return $properties;
-}, 10, 2 );
-```
+		return $properties;
+	}, 10, 2 );
 
-### Disable an endpoint
+#### Disable an endpoint
 
 For example, if your plugin serves `/.well-known/following.opml` itself:
 
-```php
-add_filter( 'socialspec_documents', function ( array $documents ): array {
-	unset( $documents['following.opml'] );
+	add_filter( 'socialspec_documents', function ( array $documents ): array {
+		unset( $documents['following.opml'] );
 
-	return $documents;
-} );
-```
+		return $documents;
+	} );
 
 Add the filter before `init`, because the rewrite rule is built there. Flush the rewrite rules once afterwards, for example on activation of your plugin.
 
-### All filters and actions
+#### All filters and actions
 
-* `socialspec_documents`: add, remove or replace documents (`Socialspec\Document`).
+* `socialspec_documents`: add, remove or replace documents (`Document` objects).
 * `socialspec_following`: the followed feeds, as OPML outline attributes.
 * `socialspec_following_opml_head` (action): print more elements into the `<head>` of the OPML, e.g. `<ownerName>`.
 * `socialspec_following_opml_body` (action): print more outlines into the `<body>` of the OPML, e.g. nested ones.
