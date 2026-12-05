@@ -2,7 +2,7 @@
 
 - Contributors: pfefferle
 - Donate link: https://notiz.blog/donate/
-- Tags: socialspec, well-known, about, contact, opml
+- Tags: social, profile, blogroll, opml, indieweb
 - Requires at least: 6.7
 - Tested up to: 7.2
 - Stable tag: 1.0.0
@@ -50,9 +50,17 @@ If you chose a user in the settings, the card shows their display name, first an
 
 ### Where the Following list comes from
 
-WordPress has no list of blogs you follow, so other plugins add them. **Settings → SocialSpec** shows which plugins currently do. If you still use the old WordPress Link Manager, links with an RSS address are included too. Without any of these, the list is empty.
+WordPress has no list of blogs you follow, so other plugins add them. The [Blogroll & Podroll Block](https://wordpress.org/plugins/blockroll/) plugin is one of them, it adds the blogs and podcasts of your blogroll. **Settings → SocialSpec** shows which plugins currently do. If you still use the old WordPress Link Manager, links with an RSS address are included too. Without any of these, the list is empty.
 
 Open the list in your browser and you see a readable page, with a "Subscribe" button for every feed. Feed readers ignore the script and read the list as before.
+
+## Installation
+
+1. In your WordPress admin, go to **Plugins → Add Plugin** and search for "SocialSpec".
+2. Click **Install Now** and then **Activate**.
+3. Go to **Settings → SocialSpec** and follow the steps under "Setup" in the description.
+
+You can also download the plugin from WordPress.org, upload the ZIP file under **Plugins → Add Plugin → Upload Plugin** and activate it.
 
 ## Frequently Asked Questions
 
@@ -66,7 +74,7 @@ Choose it in **Settings → SocialSpec**. The address does not matter then.
 
 ### Why is my Following list empty?
 
-No plugin adds the blogs you follow yet. **Settings → SocialSpec** shows which plugins add feeds to the list.
+No plugin adds the blogs you follow yet. You can install the [Blogroll & Podroll Block](https://wordpress.org/plugins/blockroll/) plugin, for example. **Settings → SocialSpec** shows which plugins add feeds to the list.
 
 ### The links show a "Not Found" page of my server.
 
