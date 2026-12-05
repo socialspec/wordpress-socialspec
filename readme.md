@@ -138,6 +138,16 @@ The settings are the options `socialspec_user` and `socialspec_about_page`. They
 
 ## Changelog
 
+Project and support maintained on github at [socialspec/wordpress-socialspec](https://github.com/socialspec/wordpress-socialspec).
+
 ### 1.0.0
 
-* Initial release.
+The first release. It publishes the three [SocialSpec](https://socialspec.org/) files of your site:
+
+* About at `/.well-known/about.md`, as described in [AboutSpec](https://aboutspec.org/): the text of the page you chose, of the page at `/about`, or the "Biographical Info" of the user who represents the site, as Markdown.
+* Contact at `/.well-known/contact.vcf`, as described in [ContactSpec](https://contactspec.org/): a contact card with the name, website, short bio and picture of a user, or of the site. It has no email address.
+* Following at `/.well-known/following.opml`, as described in [FollowSpec](https://followspec.org/): the feeds you follow, added by other plugins like [Blogroll & Podroll Block](https://wordpress.org/plugins/blockroll/), or taken from the old Link Manager.
+* The Following list opens as a readable page in the browser, with a "Subscribe" button for every feed.
+* A settings page under **Settings → SocialSpec** to choose who represents the site and which page is the About page. It links the three files, shows which plugins add feeds and has a help tab.
+* The three files and the core feeds (RSS, RSS2, RDF, Atom) are sent with `Access-Control-Allow-Origin: *`, so apps can load them from the browser.
+* For developers: filters and actions to add feeds, to change or replace the files and to disable one of them.
