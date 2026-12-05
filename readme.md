@@ -56,11 +56,45 @@ Open the list in your browser and you see a readable page, with a "Subscribe" bu
 
 ## Installation
 
-1. In your WordPress admin, go to **Plugins → Add Plugin** and search for "SocialSpec".
-2. Click **Install Now** and then **Activate**.
-3. Go to **Settings → SocialSpec** and follow the steps under "Setup" in the description.
+### Install the plugin
 
-You can also download the plugin from WordPress.org, upload the ZIP file under **Plugins → Add Plugin → Upload Plugin** and activate it.
+1. In your WordPress admin, go to **Plugins → Add Plugin**.
+2. Search for "SocialSpec".
+3. Click **Install Now** and then **Activate**.
+
+You can also do it by hand: download the ZIP file from WordPress.org, go to **Plugins → Add Plugin → Upload Plugin**, choose the file and activate the plugin.
+
+### Set up your profile
+
+1. Go to **Settings → SocialSpec**.
+2. Under "Represented by", choose who represents the site. Pick a user for a personal site, or keep "Nobody, use the site" for a magazine or a company.
+3. Under "About page", choose the page that tells who you are, or keep "Automatic". The plugin then uses the page with the address `/about`, if there is one.
+4. Save the changes.
+
+The About text and the contact card are published now. If you picked a user, the contact card shows their display name, first and last name, website, "Biographical Info" and profile picture, so it is a good idea to check these under **Users → Profile**.
+
+### Add the blogs you follow
+
+The Following list is empty until a plugin adds the blogs you follow. The [Blogroll & Podroll Block](https://wordpress.org/plugins/blockroll/) plugin does that:
+
+1. Go to **Plugins → Add Plugin** again and search for "Blogroll & Podroll Block".
+2. Click **Install Now** and then **Activate**. The plugin needs WordPress 6.8 or newer.
+3. Create a new page, for example "Blogroll", or open a page you already have.
+4. Add a block and search for "Blogroll".
+5. Paste the address of a blog or a podcast you follow. The plugin looks up the name, the description, the icon and the feed for you. Do the same for every other site, or import the OPML export of your feed reader to add all of them in one go.
+6. Publish the page.
+
+You do not have to connect the two plugins. Every link of your blogroll that has a feed is now part of the Following list, and visitors can read the same list on your Blogroll page.
+
+### Check the result
+
+Go back to **Settings → SocialSpec**. The "Endpoints" section at the bottom links the three files, and next to the Following list it shows where the feeds come from. Open each link once:
+
+* `/.well-known/about.md` has your About text.
+* `/.well-known/contact.vcf` is your contact card. Most browsers download it.
+* `/.well-known/following.opml` opens as a page with the blogs you follow.
+
+If you see a "Not Found" page of your server instead, have a look at the Frequently Asked Questions.
 
 ## Frequently Asked Questions
 
